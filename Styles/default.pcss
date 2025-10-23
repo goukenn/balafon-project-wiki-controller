@@ -1,0 +1,304 @@
+<?php
+// @desc: Styles CSS pour le Wiki Balafon
+// @author: C.A.D. BONDJE DOUE
+
+// Variables
+$def[$css_m.""] = <<<CSS
+(:.google-Roboto)
+font-family: system-ui, -apple-system, sans-serif;
+background-color: #f5f7fa;
+color: #2c3e50;
+line-height: 1.6;
+CSS;
+
+// Header
+$def[$css_m.' .wiki-header'] = <<<CSS
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+color: white;
+padding: 1.5rem 0;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+CSS;
+
+$def[$css_m.' .wiki-header h1'] = <<<CSS
+margin: 0;
+font-size: 1.8rem;
+font-weight: 700;
+CSS;
+
+$def[$css_m.' .wiki-header h1 a'] = <<<CSS
+color: white;
+text-decoration: none;
+transition: opacity 0.3s;
+CSS;
+
+$def[$css_m.' .wiki-header h1 a:hover'] = <<<CSS
+opacity: 0.8;
+CSS;
+
+// Recherche
+$def[$css_m.' .wiki-search'] = <<<CSS
+display: flex;
+gap: 0.5rem;
+margin-top: 1rem;
+max-width: 400px;
+CSS;
+
+$def[$css_m.' .search-input'] = <<<CSS
+flex: 1;
+padding: 0.5rem 1rem;
+border: none;
+border-radius: 25px;
+font-size: 0.95rem;
+CSS;
+
+$def[$css_m.' .btn-search'] = <<<CSS
+padding: 0.5rem 1rem;
+background: rgba(255,255,255,0.2);
+border: none;
+border-radius: 25px;
+color: white;
+cursor: pointer;
+transition: background 0.3s;
+CSS;
+
+$def[$css_m.' .btn-search:hover'] = <<<CSS
+background: rgba(255,255,255,0.3);
+CSS;
+
+// Container
+$def[$css_m.' .container'] = <<<CSS
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 1rem;
+CSS;
+
+// Grid
+$def[$css_m.' .wiki-main'] = <<<CSS
+padding: 2rem 0;
+min-height: calc(100vh - 200px);
+CSS;
+
+$def[$css_m.' .wiki-grid'] = <<<CSS
+display: grid;
+grid-template-columns: 280px 1fr;
+gap: 2rem;
+CSS;
+
+// Sidebar
+$def[$css_m.' .wiki-sidebar'] = <<<CSS
+background: white;
+padding: 1.5rem;
+border-radius: 10px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+height: fit-content;
+position: sticky;
+top: 2rem;
+CSS;
+
+$def[$css_m.' .wiki-nav h3'] = <<<CSS
+margin: 0 0 1rem 0;
+font-size: 1.1rem;
+color: #667eea;
+border-bottom: 2px solid #667eea;
+padding-bottom: 0.5rem;
+CSS;
+
+$def[$css_m.' .category-list'] = <<<CSS
+list-style: none;
+padding: 0;
+margin: 0;
+CSS;
+
+$def[$css_m.' .category-list > li'] = <<<CSS
+margin: 0.5rem 0;
+CSS;
+
+$def[$css_m.' .category-list a'] = <<<CSS
+color: #2c3e50;
+text-decoration: none;
+display: block;
+padding: 0.5rem;
+border-radius: 5px;
+transition: all 0.3s;
+CSS;
+
+$def[$css_m.' .category-list a:hover'] = <<<CSS
+background: #f0f4ff;
+color: #667eea;
+transform: translateX(5px);
+CSS;
+
+$def[$css_m.' .subcategory-list'] = <<<CSS
+list-style: none;
+padding-left: 1rem;
+margin-top: 0.5rem;
+CSS;
+
+$def[$css_m.' .subcategory-list a'] = <<<CSS
+font-size: 0.9rem;
+CSS;
+
+// Content
+$def[$css_m.' .wiki-content'] = <<<CSS
+background: white;
+padding: 2rem;
+border-radius: 10px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+CSS;
+
+$def[$css_m.' .wiki-content h1'] = <<<CSS
+margin: 0 0 1.5rem 0;
+color: #2c3e50;
+font-size: 2.2rem;
+font-weight: 700;
+CSS;
+
+$def[$css_m.' .wiki-content h2'] = <<<CSS
+margin: 2rem 0 1rem 0;
+color: #34495e;
+font-size: 1.6rem;
+font-weight: 600;
+border-bottom: 2px solid #ecf0f1;
+padding-bottom: 0.5rem;
+CSS;
+
+// Breadcrumb
+$def[$css_m.' .breadcrumb'] = <<<CSS
+margin-bottom: 1.5rem;
+padding: 0.5rem 0;
+font-size: 0.9rem;
+color: #7f8c8d;
+CSS;
+
+$def[$css_m.' .breadcrumb a'] = <<<CSS
+color: #667eea;
+text-decoration: none;
+CSS;
+
+$def[$css_m.' .breadcrumb a:hover'] = <<<CSS
+text-decoration: underline;
+CSS;
+
+// Article
+$def[$css_m.' .excerpt'] = <<<CSS
+background: #f8f9fa;
+border-left: 4px solid #667eea;
+padding: 1rem;
+margin: 1rem 0;
+font-style: italic;
+color: #555;
+CSS;
+
+$def[$css_m.' .article-content'] = <<<CSS
+margin: 2rem 0;
+line-height: 1.8;
+CSS;
+
+$def[$css_m.' .article-content p'] = <<<CSS
+margin: 1rem 0;
+CSS;
+
+$def[$css_m.' .article-content code'] = <<<CSS
+background: #f8f9fa;
+padding: 0.2rem 0.4rem;
+border-radius: 3px;
+font-family: 'Courier New', monospace;
+font-size: 0.9em;
+CSS;
+
+$def[$css_m.' .article-content pre'] = <<<CSS
+background: #2d3748;
+color: #e2e8f0;
+padding: 1rem;
+border-radius: 5px;
+overflow-x: auto;
+margin: 1.5rem 0;
+CSS;
+
+$def[$css_m.' .article-content pre code'] = <<<CSS
+background: none;
+color: inherit;
+padding: 0;
+CSS;
+
+$def[$css_m.' .article-meta'] = <<<CSS
+margin-top: 2rem;
+padding-top: 1rem;
+border-top: 1px solid #ecf0f1;
+color: #7f8c8d;
+font-size: 0.9rem;
+CSS;
+
+// Article List
+$def[$css_m.' .article-list'] = <<<CSS
+display: grid;
+gap: 1.5rem;
+margin-top: 2rem;
+CSS;
+
+$def[$css_m.' .article-item'] = <<<CSS
+background: #f8f9fa;
+padding: 1.5rem;
+border-radius: 8px;
+transition: all 0.3s;
+border-left: 4px solid transparent;
+CSS;
+
+$def[$css_m.' .article-item:hover'] = <<<CSS
+border-left-color: #667eea;
+box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+transform: translateY(-2px);
+CSS;
+
+$def[$css_m.' .article-item h3'] = <<<CSS
+margin: 0 0 0.5rem 0;
+font-size: 1.3rem;
+CSS;
+
+$def[$css_m.' .article-item h3 a'] = <<<CSS
+color: #2c3e50;
+text-decoration: none;
+transition: color 0.3s;
+CSS;
+
+$def[$css_m.' .article-item h3 a:hover'] = <<<CSS
+color: #667eea;
+CSS;
+
+$def[$css_m.' .article-item p'] = <<<CSS
+margin: 0.5rem 0;
+color: #555;
+CSS;
+
+$def[$css_m.' .read-more'] = <<<CSS
+color: #667eea;
+text-decoration: none;
+font-weight: 500;
+transition: all 0.3s;
+CSS;
+
+$def[$css_m.' .read-more:hover'] = <<<CSS
+color: #764ba2;
+CSS;
+
+// Footer
+$def[$css_m.' .wiki-footer'] = <<<CSS
+background: #2c3e50;
+color: #ecf0f1;
+padding: 2rem 0;
+margin-top: 3rem;
+text-align: center;
+CSS;
+
+// Responsive
+$sm_screen[$css_m.' .wiki-grid'] = <<<CSS
+grid-template-columns: 1fr;
+CSS;
+
+$sm_screen[$css_m.' .wiki-sidebar'] = <<<CSS
+position: static;
+CSS;
+
+$sm_screen[$css_m.' .wiki-content'] = <<<CSS
+padding: 1rem;
+CSS;

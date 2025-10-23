@@ -1,0 +1,57 @@
+<?xml version="1.0" standalone="yes"?>
+<?xml-model href="https://igkdev.com/schemas/balafon.db.schemas.xsd"?>
+<data-schemas author="C.A.D. BONDJE DOUE" createAt="2025-10-23" version="1.0">
+    
+    <!-- Table des catégories Wiki -->
+    <DataDefinition TableName="%prefix%categories" Prefix="wc_" Display="name">
+        <Column clAutoIncrement="true" clIsUnique="true" clName="id" clNotNull="true"></Column>
+        <Column clName="name" clType="varchar(100)" clIsUnique="true" clNotNull="true"></Column>
+        <Column clName="slug" clType="varchar(120)" clIsUnique="true" clNotNull="true"></Column>
+        <Column clName="description" clType="text"></Column>
+        <Column clName="parent_id" clType="Int" clLinkType="%prefix%categories" clLinkColumn="id"></Column>
+        <Column clName="order_index" clType="Int" clDefault="0"></Column>
+        <GenColumn name="updatetime"></GenColumn>
+    </DataDefinition>
+
+    <!-- Table des articles Wiki -->
+    <DataDefinition TableName="%prefix%articles" Prefix="wa_" Display="title">
+        <Column clAutoIncrement="true" clIsUnique="true" clName="id" clNotNull="true"></Column>
+        <Column clName="guid" clType="guid" clIsUnique="true"></Column>
+        <Column clName="title" clType="varchar(200)" clNotNull="true"></Column>
+        <Column clName="slug" clType="varchar(220)" clIsUnique="true" clNotNull="true"></Column>
+        <Column clName="content" clType="text" clNotNull="true"></Column>
+        <Column clName="excerpt" clType="varchar(500)"></Column>
+        <Column clName="category_id" clType="Int" clLinkType="%prefix%categories" clLinkColumn="id"></Column>
+        <Column clName="author_id" clType="guid" clLinkType="%sysprefix%users,clGuid"></Column>
+        <Column clName="status" clType="varchar(20)" clDefault="draft"></Column>
+        <Column clName="views" clType="Int" clDefault="0"></Column>
+        <Column clName="order_index" clType="Int" clDefault="0"></Column>
+        <GenColumn name="updatetime"></GenColumn>
+    </DataDefinition>
+
+    <!-- Table des tags -->
+    <DataDefinition TableName="%prefix%tags" Prefix="wt_" Display="name">
+        <Column clAutoIncrement="true" clIsUnique="true" clName="id" clNotNull="true"></Column>
+        <Column clName="name" clType="varchar(50)" clIsUnique="true" clNotNull="true"></Column>
+        <Column clName="slug" clType="varchar(60)" clIsUnique="true" clNotNull="true"></Column>
+        <GenColumn name="updatetime"></GenColumn>
+    </DataDefinition>
+
+    <!-- Table de liaison articles-tags -->
+    <DataDefinition TableName="%prefix%article_tags" Prefix="wat_">
+        <Column clAutoIncrement="true" clIsUnique="true" clName="id" clNotNull="true"></Column>
+        <Column clName="article_id" clType="Int" clLinkType="%prefix%articles" clLinkColumn="id" clNotNull="true" clIsUniqueColumnMember="true"></Column>
+        <Column clName="tag_id" clType="Int" clLinkType="%prefix%tags" clLinkColumn="id" clNotNull="true" clIsUniqueColumnMember="true"></Column>
+    </DataDefinition>
+
+    <!-- Table des révisions d'articles -->
+    <DataDefinition TableName="%prefix%revisions" Prefix="wr_">
+        <Column clAutoIncrement="true" clIsUnique="true" clName="id" clNotNull="true"></Column>
+        <Column clName="article_id" clType="Int" clLinkType="%prefix%articles" clLinkColumn="id" clNotNull="true"></Column>
+        <Column clName="content" clType="text" clNotNull="true"></Column>
+        <Column clName="author_id" clType="guid" clLinkType="%sysprefix%users,clGuid"></Column>
+        <Column clName="comment" clType="varchar(200)"></Column>
+        <GenColumn name="updatetime"></GenColumn>
+    </DataDefinition>
+
+</data-schemas>

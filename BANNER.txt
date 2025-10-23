@@ -1,0 +1,161 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║                         🎉 BalafonWiki 🎉                           ║
+║                                                                      ║
+║              Système de Documentation Wiki pour Balafon             ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    ╭─────────────────────────────────────────────────────────────╮
+    │                                                             │
+    │  📚 Documentation Framework                                 │
+    │  🚀 Version 1.0.0                                           │
+    │  👨‍💻 Auteur: C.A.D. BONDJE DOUE                             │
+    │  📅 Date: 23 octobre 2025                                   │
+    │                                                             │
+    ╰─────────────────────────────────────────────────────────────╯
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         ✨ FONCTIONNALITÉS ✨                        │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  ✅ Gestion d'articles avec Markdown                                │
+│  ✅ Catégories hiérarchiques                                        │
+│  ✅ Système de tags                                                 │
+│  ✅ Recherche full-text                                             │
+│  ✅ Historique des révisions                                        │
+│  ✅ API REST (JSON)                                                 │
+│  ✅ Interface responsive                                            │
+│  ✅ Multilangue (FR/EN)                                             │
+│  ✅ Compteur de vues                                                │
+│  ✅ Syntax highlighting                                             │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         📂 STRUCTURE DU PROJET                      │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  BalafonWiki/                                                       │
+│  ├── 📄 README.md .................. Documentation principale       │
+│  ├── 📄 QUICKSTART.md .............. Démarrage rapide (5 min)      │
+│  ├── 📄 INSTALL.md ................. Installation complète          │
+│  ├── 📄 CONTRIBUTING.md ............ Guide de contribution          │
+│  ├── 📄 PROJECT_SUMMARY.md ......... Récapitulatif                  │
+│  ├── 📄 PROJECT_STATS.md ........... Statistiques                   │
+│  ├── 📄 INDEX.md ................... Index de documentation         │
+│  │                                                                  │
+│  ├── 📁 Configs/ ................... Configuration                  │
+│  ├── 📁 Data/ ...................... Données & schéma BDD           │
+│  ├── 📁 Lib/Classes/ ............... Code source                    │
+│  │   ├── Actions/ ................. Contrôleurs                     │
+│  │   ├── Models/ .................. Modèles (Articles, etc.)        │
+│  │   └── Database/ ................ Services BDD                    │
+│  ├── 📁 Scripts/ ................... JavaScript                     │
+│  ├── 📁 Styles/ .................... CSS                            │
+│  └── 📁 Views/ ..................... Templates HTML                 │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                        🚀 DÉMARRAGE RAPIDE                          │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  1️⃣  Copier le projet:                                             │
+│      cp -r BalafonWiki /chemin/vers/balafon/Projects/              │
+│                                                                     │
+│  2️⃣  Créer la base de données:                                     │
+│      CREATE DATABASE balafon_wiki;                                 │
+│                                                                     │
+│  3️⃣  Migrer le schéma:                                             │
+│      php igk/bin/balafon --controller=BalafonWiki --action=update-db│
+│                                                                     │
+│  4️⃣  Initialiser les données:                                      │
+│      php igk/bin/balafon --controller=BalafonWiki --action=init-data│
+│                                                                     │
+│  5️⃣  Accéder au Wiki:                                              │
+│      http://votre-domaine.com/wiki                                 │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         📊 STATISTIQUES                             │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  📁 Fichiers générés ........... 33                                 │
+│  📄 Documentation .............. 7 fichiers MD                      │
+│  🗄️ Tables BDD ................. 5 tables                          │
+│  📝 Modèles .................... 4 classes                          │
+│  🎯 Routes ..................... 5 endpoints                        │
+│  🌍 Langues .................... 2 (FR, EN)                         │
+│  💻 Lignes de code ............. ~2000 lignes                       │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         📚 DOCUMENTATION                            │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  👉 INDEX.md ................... Point d'entrée de la doc          │
+│  📖 README.md .................. Vue d'ensemble du projet           │
+│  ⚡ QUICKSTART.md .............. Installation en 5 minutes          │
+│  🔧 INSTALL.md ................. Guide d'installation détaillé      │
+│  🤝 CONTRIBUTING.md ............ Comment contribuer                 │
+│  📊 PROJECT_STATS.md ........... Métriques et statistiques          │
+│  📋 PROJECT_SUMMARY.md ......... Récapitulatif complet              │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         🛠️ TECHNOLOGIES                             │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  • PHP 7.4+                                                         │
+│  • Balafon Framework 2.0+                                           │
+│  • MySQL 5.7+ / MariaDB 10.2+                                       │
+│  • HTML5 / CSS3 / JavaScript                                        │
+│  • Markdown Support                                                 │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         📞 SUPPORT & CONTACT                        │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  📧 Email ..................... support@igkdev.com                  │
+│  🌐 Site ...................... https://balafon.igkdev.com          │
+│  📚 Documentation ............. https://docs.balafon.igkdev.com     │
+│  💬 Forum ..................... https://forum.balafon.igkdev.com    │
+│  🐛 Issues .................... GitHub Issues                       │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         ⚡ COMMANDES UTILES                         │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  # Vérifier l'intégrité du projet                                  │
+│  bash check_project.sh                                             │
+│                                                                     │
+│  # Mettre à jour le schéma BDD                                     │
+│  php igk/bin/balafon --controller=BalafonWiki --action=update-db   │
+│                                                                     │
+│  # Initialiser les données                                         │
+│  php igk/bin/balafon --controller=BalafonWiki --action=init-data   │
+│                                                                     │
+│  # Ajouter des données d'exemple                                   │
+│  php Data/sample_data.php                                          │
+│                                                                     │
+│  # Vider le cache                                                  │
+│  php igk/bin/balafon --controller=BalafonWiki --action=clear-cache │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║            🎉 Merci d'utiliser BalafonWiki ! 🎉                     ║
+║                                                                      ║
+║                 Bon développement ! 🚀                               ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+

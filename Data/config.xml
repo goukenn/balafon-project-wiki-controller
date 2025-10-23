@@ -1,0 +1,8 @@
+<config>
+	<clAppName>BalafonWiki</clAppName>
+	<clAppNotActive>0</clAppNotActive>
+	<clBasicUriPattern>^/wiki</clBasicUriPattern>
+	<clDataSchema>1</clDataSchema>
+	<clDataTablePrefix>wiki_</clDataTablePrefix>
+	<clTitle>Balafon Wiki - Documentation Framework</clTitle>
+</config>

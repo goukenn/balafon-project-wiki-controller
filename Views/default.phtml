@@ -1,0 +1,197 @@
+<?php
+// @author: C.A.D. BONDJE DOUE
+// @file: default.phtml
+// @desc: Vue principale du Wiki
+// @date: 20251023
+
+use com\igkdev\projects\BalafonWiki\Models\Categories;
+use IGK\System\RefDataArgs;
+
+/**
+ * Layout principal avec sidebar
+ */
+function wiki_layout($ctrl, $params)
+{
+    $p = $ctrl->getTargetNode(); // igk_create_node();
+    $p['class'] = 'wiki-layout';
+
+    // Header
+    $header = $p->header()->setClass('wiki-header');
+    $header->div()->setClass('container')->host(
+        function ($container) use ($ctrl) {
+            $container->h1()->a($ctrl::uri('/'))->Content = 'Balafon Wiki';
+
+            // Barre de recherche
+            $search = $container->form()->setClass('wiki-search');
+            $search['action'] = $ctrl::uri('/search');
+            $search['method'] = 'GET';
+            $search->input([
+                'type' => 'text',
+                'name' => 'q',
+                'placeholder' => 'Rechercher...',
+                'class' => 'search-input'
+            ]);
+            $search->button(null, '🔍', 'submit');
+        }
+    );
+
+    // Main content avec sidebar
+    $main = $p->main()->setClass('wiki-main');
+    $container = $main->div()->setClass('container');
+    $grid = $container->div()->setClass('wiki-grid');
+
+    // Sidebar
+    $sidebar = $grid->aside()->setClass('wiki-sidebar');
+    wiki_sidebar($sidebar, $ctrl);
+
+    // Content
+    $content = $grid->div()->setClass('wiki-content');
+    $params['content_node'] = $content;
+
+    // Footer
+    $footer = $p->footer()->setClass('wiki-footer');
+    $footer->div()->setClass('container')->p()->Content =
+        '© 2025 Balafon Wiki - Documentation Framework';
+}
+
+/**
+ * Sidebar avec navigation
+ */
+function wiki_sidebar($sidebar, $ctrl)
+{
+    $nav = $sidebar->nav()->setClass('wiki-nav');    
+    // Catégories
+    $categories = Categories::getRootCategories();
+    
+
+    if ($categories) {
+        $nav->h3()->Content = __('Catégories');
+        $ul = $nav->ul()->setClass('category-list');
+
+        foreach ($categories as $category) {
+            $li = $ul->li();
+            $li->a($ctrl::uri('/category/' . $category->slug)
+            )->Content = $category->name;
+
+            // Sous-catégories
+            $children = $category->getChildren();
+            if ($children && count($children) > 0) {
+                $subUl = $li->ul()->setClass('subcategory-list');
+                foreach ($children as $child) {
+                    $subUl->li()->a($ctrl::uri('/category/' . $child->slug)
+                     )->Content = $child->name;
+                }
+            }
+        }
+    }
+}
+
+// Initialisation de la page
+$doc->title = 'Balafon\'s Wiki';
+
+$l = null;
+// Rendu selon l'action
+if (isset($data['article'])) {
+    // Vue article
+    $l = new RefDataArgs([
+        'data' => $data,
+        'content' => function ($content) use ($data) {
+            $article = $data['article'];
+
+            // Breadcrumb
+            $breadcrumb = $content->div()->setClass('breadcrumb');
+            $breadcrumb->a('#')->Content = 'Accueil';
+            $breadcrumb->span()->Content = ' > ';
+            $breadcrumb->span()->Content = $article->title;
+
+            // Article
+            $articleDiv = $content->article()->setClass('wiki-article');
+            $articleDiv->h1()->Content = $article->title;
+
+            if ($article->excerpt) {
+                $articleDiv->div()->setClass('excerpt')->Content = $article->excerpt;
+            }
+
+            // Contenu (Markdown to HTML)
+            $articleDiv->div()->setClass('article-content')->host(function ($div) use ($article) {
+                    // Ici on pourrait utiliser un parser Markdown
+                    // Pour l'instant on affiche le contenu brut
+                    $div->rawContent($article->content);
+                }
+            );
+
+            // Métadonnées
+            $meta = $articleDiv->div()->setClass('article-meta');
+            $meta->span()->Content = '👁️ ' . ($article->views ?? 0) . ' vues';
+            $meta->span()->Content = ' | ';
+            $meta->span()->Content = '📅 ' . date('d/m/Y', strtotime($article->Create_At));
+        }
+    ]);
+ 
+} elseif (isset($data['category'])) {
+    // Vue catégorie
+     $l = new RefDataArgs([
+        'data' => $data,
+        'content' => function ($content) use ($data, $ctrl) {
+            $category = $data['category'];
+            $articles = $data['articles'];
+
+            $content->h1()->Content = $category->name;
+
+            if ($category->description) {
+                $content->p()->setClass('category-description')->Content = $category->description;
+            }
+
+            if ($articles && count($articles) > 0) {
+                $list = $content->div()->setClass('article-list');
+                foreach ($articles as $article) {
+                    $item = $list->div()->setClass('article-item');
+                    $item->h3()->a(  $ctrl::uri('/article/' . $article->slug)
+                    )->Content = $article->title;
+
+                    if ($article->excerpt) {
+                        $item->p()->Content = $article->excerpt;
+                    }
+                }
+            } else {
+                $content->p()->Content = 'Aucun article dans cette catégorie.';
+            }
+        }
+    ]); 
+} else {
+    // Vue index
+    $l = new RefDataArgs([
+        'data' => $data,
+        'content' => function ($content) use ($data, $ctrl) {
+            $content->h1()->Content = 'Bienvenue sur Balafon Wiki';
+            $content->p()->Content = 'Documentation complète du framework Balafon';
+
+            $articles = $data['articles'] ?? [];
+
+            if ($articles && count($articles) > 0) {
+                $content->h2()->Content = 'Articles récents';
+                $list = $content->div()->setClass('article-list');
+
+                foreach ($articles as $article) {
+                    $item = $list->div()->setClass('article-item');
+                    $item->h3()->a(  $ctrl::uri('/article/' . $article->slug)
+                    )->Content = $article->title;
+
+                    if ($article->excerpt) {
+                        $item->p()->Content = $article->excerpt;
+                    }
+
+                    $item->a()->setAttributes([
+                        'href' => $ctrl::uri('/article/' . $article->slug),
+                        'class' => 'read-more'
+                    ])->Content = 'Lire la suite →';
+                }
+            }
+        }
+    ]);    
+}
+if ($l){ 
+    wiki_layout($ctrl, $l);
+    $content = $l['content_node'] ?? $t; 
+    call_user_func($l['content'], $content); 
+}

@@ -1,0 +1,7 @@
+{
+    "name": "BalafonWiki",
+    "author": "C.A.D. BONDJE DOUE",
+    "version": "1.0",
+    "description": "Wiki documentation pour le framework Balafon",
+    "entryNamespace":"com\\igkdev\\projects\\BalafonWiki"
+}

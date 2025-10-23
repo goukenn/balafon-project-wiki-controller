@@ -1,0 +1,14 @@
+<?php
+// @author: C.A.D. BONDJE DOUE
+// @desc: Langue française
+// @date: 20251023
+
+$l["title.default"] = "Accueil";
+$l["search"] = "Rechercher";
+$l["categories"] = "Catégories";
+$l["recent_articles"] = "Articles récents";
+$l["read_more"] = "Lire la suite";
+$l["views"] = "vues";
+$l["published_on"] = "Publié le";
+$l["no_articles"] = "Aucun article trouvé";
+$l["search_placeholder"] = "Rechercher dans la documentation...";

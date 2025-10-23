@@ -1,0 +1,77 @@
+═══════════════════════════════════════════════════════════════════════
+                    LISTE COMPLÈTE DES FICHIERS
+                         BalafonWiki v1.0
+═══════════════════════════════════════════════════════════════════════
+
+📁 RACINE DU PROJET
+├── 📄 .global.php ..................... Fonctions globales
+├── 📄 balafon.config.json ............. Configuration Balafon
+├── 📄 BalafonWikiController.php ....... Contrôleur principal
+├── 📄 BANNER.txt ...................... Bannière ASCII
+├── 📄 check_project.sh ................ Script de vérification
+│
+├── 📄 DOCUMENTATION (7 fichiers)
+│   ├── CONTRIBUTING.md ................ Guide de contribution
+│   ├── INDEX.md ....................... Index de documentation
+│   ├── INSTALL.md ..................... Installation détaillée
+│   ├── PROJECT_STATS.md ............... Statistiques
+│   ├── PROJECT_SUMMARY.md ............. Récapitulatif
+│   ├── QUICKSTART.md .................. Démarrage rapide
+│   └── README.md ...................... Vue d'ensemble
+
+📁 CONFIGS/ (4 fichiers)
+├── .htaccess .......................... Protection
+├── routes.php ......................... Routes
+└── Lang/
+    ├── lang.en.presx .................. Traductions anglaises
+    └── lang.fr.presx .................. Traductions françaises
+
+📁 DATA/ (4 fichiers)
+├── config.xml ......................... Configuration app
+├── data.schema.xml .................... Schéma BDD
+├── sample_data.php .................... Données exemple
+└── assets/
+    └── .htaccess ...................... Accès public
+
+📁 LIB/ (6 fichiers)
+├── .htaccess .......................... Protection
+└── Classes/
+    ├── Actions/
+    │   └── WikiAction.php ............. Contrôleur actions
+    ├── Database/
+    │   └── InitData.php ............... Init données
+    └── Models/
+        ├── ModelBase.php .............. Modèle de base
+        ├── WikiArticles.php ........... Model Articles
+        ├── WikiCategories.php ......... Model Catégories
+        └── WikiTags.php ............... Model Tags
+
+📁 SCRIPTS/ (2 fichiers)
+├── .htaccess .......................... Accès public
+└── default.js ......................... JavaScript principal
+
+📁 STYLES/ (2 fichiers)
+├── .htaccess .......................... Accès public
+└── default.pcss ....................... CSS principal
+
+📁 VIEWS/ (3 fichiers)
+├── .footer.pinc ....................... Footer
+├── .header.pinc ....................... Header
+└── default.phtml ...................... Vue principale
+
+═══════════════════════════════════════════════════════════════════════
+                            TOTAL: 34 FICHIERS
+═══════════════════════════════════════════════════════════════════════
+
+VÉRIFICATION:
+Pour vérifier que tous les fichiers sont présents, exécutez:
+
+    cd /Volumes/Data/Projects/Balafon/Ai-Documentation/claude/repos/BalafonWiki
+    bash check_project.sh
+
+Si le dossier apparaît vide dans votre explorateur de fichiers:
+1. Essayez d'actualiser (F5 ou Cmd+R)
+2. Vérifiez les fichiers cachés (Cmd+Shift+. sur Mac)
+3. Ouvrez un terminal et listez: ls -la
+
+═══════════════════════════════════════════════════════════════════════
